@@ -1,0 +1,6 @@
+Our infrastructure is quite flexible and can be migrated between different settings and options post initial deploy without much trouble, however there are a few pathways that are unsupported due to limitations in either the AWS Terraform provider or AWS itself. This is a non-exhaustive list of the pathways I have tested that I can verify do not work and why.
+
+1. BI -> BI Public
+   * This does not work because it requires modification of a database subnet group while databases are running inside it which is not supported by AWS. In the future we may re-architect the way databases are deployed to make this a possibility but for now you will have to tear down your BI instance and re-deploy it with the public option enabled. This will of course destroy any customizations you have made to the BI instance so I suggest you take a logical backup of the database to be applied after the process is complete. 
+2. Webhooks off -> Webhooks on
+   * While technically supported (the terraform run will not fail), this pathway does not work automatically. It requires modification to the customer license file to enable webhooks and will require a full restart of the application which the terraform is currently unable to do automatically.
